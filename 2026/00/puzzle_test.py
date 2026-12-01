@@ -1,13 +1,8 @@
 import pytest
-from puzzle import calc_a, solve_a, calc_b, solve_b
-from aocd import get_day_and_year
-from aocd.models import Puzzle
+from aocd import puzzle as p
+from puzzle import calc_a, calc_b, solve_a, solve_b
 
 # Setup
-
-day = get_day_and_year()[0]
-year = get_day_and_year()[1]
-p = Puzzle(day=day, year=year)
 
 test_a = []
 test_b = []

@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 
-from aocd import data, get_day_and_year
-from aocd.models import Puzzle
+from aocd import data, puzzle
 
 
 def calc_a(input):
-    result = None
+    result = 0
     return result
 
 
@@ -17,7 +16,7 @@ def solve_a(input):
 
 
 def calc_b(input):
-    result = None
+    result = 0
     return result
 
 
@@ -29,20 +28,16 @@ def solve_b(input):
 
 
 def main():
-    day = get_day_and_year()[0]
-    year = get_day_and_year()[1]
-    p = Puzzle(day=day, year=year)
-
     result_a = solve_a(data)
     print(f'Answer A: {result_a}')
-    if not p.answered_a:
-        p.answer_a = result_a
+    if not puzzle.answered_a:
+        puzzle.answer_a = result_a
 
-    if p.answered_a:
+    if puzzle.answered_a:
         result_b = solve_b(data)
         print(f'Answer B: {result_b}')
-        if not p.answered_b:
-            p.answer_b = result_b
+        if not puzzle.answered_b:
+            puzzle.answer_b = result_b
 
 
 if __name__ == '__main__':
