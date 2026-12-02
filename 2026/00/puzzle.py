@@ -32,12 +32,12 @@ def main():
     print(f'Answer A: {result_a}')
     if not puzzle.answered_a:
         puzzle.answer_a = result_a
+        return
 
-    if puzzle.answered_a:
-        result_b = solve_b(data)
-        print(f'Answer B: {result_b}')
-        if not puzzle.answered_b:
-            puzzle.answer_b = result_b
+    result_b = solve_b(data)
+    print(f'Answer B: {result_b}')
+    if not puzzle.answered_b:
+        puzzle.answer_b = result_b
 
 
 if __name__ == '__main__':

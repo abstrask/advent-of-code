@@ -7,7 +7,6 @@ from puzzle import calc_a, calc_b, solve_a, solve_b
 test_a = []
 test_b = []
 for e in p.examples:
-    print(e)
     if e.answer_a:
         test_a.append((e.input_data, e.answer_a))
     if e.answer_b:
