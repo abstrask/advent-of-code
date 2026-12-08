@@ -39,7 +39,7 @@ def test_calc_a(test_input, expected):
 
 @pytest.mark.parametrize('test_input,expected', test_a, ids=range(len(test_a)))
 def test_solve_a(test_input, expected):
-    assert str(solve_a(test_input)) == expected
+    assert solve_a(test_input) == expected
 
 
 # PART B
@@ -60,7 +60,7 @@ if p.answered_a:
 
     @pytest.mark.parametrize('test_input,expected', test_b, ids=range(len(test_b)))
     def test_solve_b(test_input, expected):
-        assert str(solve_b(test_input)) == expected
+        assert solve_b(test_input) == expected
 
     # EXAMPLE NOT UPDATED!
     # example_b = """0

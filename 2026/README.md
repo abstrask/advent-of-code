@@ -1,5 +1,8 @@
 # Advent of Code 2026
 
+> [!NOTE]
+> Each day's `FEEDBACK.md` is review written by an AI agent (Claude), and only after I've solved that day's puzzle myself. The solutions are mine; the feedback reviews them afterwards.
+
 ## Setup
 
 Session cookie lives in `~/.adventofcode.session` (read by `aoc`), with `~/.config/aocd/token` symlinked to it (read by `aocd`).
