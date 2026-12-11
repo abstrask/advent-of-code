@@ -31,7 +31,7 @@ def solve_b(input):
 
 
 def refresh_readme():
-    subprocess.run(['aoc', 'download', '--puzzle-only', '--puzzle-file',
+    subprocess.run(['/opt/homebrew/bin/aoc', 'download', '--puzzle-only', '--puzzle-file',
                     str(Path(__file__).with_name('README.md')), '-o',
                     '-y', str(puzzle.year), '-d', str(puzzle.day)])
 
