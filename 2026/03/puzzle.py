@@ -104,7 +104,7 @@ def solve_b(input):
         (r3, c3) = r2 + cd, c2 - rd
         (r4, c4) = r3 - rd, c3 - cd
         corners = [(r1, c1), (r2, c2), (r3, c3), (r4, c4)]
-        found = (r1, c1) == min(corners) and (r3, c3) in tree_set and (r4, c4) in tree_set
+        found = (r1, c1) == min(corners) and (r3, c3) in tree_set and (r4, c4) in tree_set # min(corners) ensure top-, then left-most starting corner to avoid counting double
         if found:
             result += 1
         if SHOW:
