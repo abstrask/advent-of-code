@@ -23,5 +23,6 @@ What I want from feedback:
 - Readability first: recommend the version that reads plainly. Show clever or compact alternatives (e.g. `diff % n or n` for wrap-around) as options to learn, labelled as such, and say when my version is already the better one.
 - Type-checker and linter issues (basedpyright, Ruff) the code would raise, with the fix.
 - Correctness edge cases the puzzle input might not exercise (ties, missing keys, empty input).
+- Efficiency: point out wasted or avoidable work and show the more efficient alternative. Back every efficiency claim by timing my version and the alternative on my real input, and report both times.
 
 Show each suggestion as a short snippet next to the line it replaces. Keep it to the points worth changing.
