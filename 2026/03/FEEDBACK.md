@@ -51,3 +51,56 @@ for r, c in trees:
 - Commented-out debug `print`s on lines 16 and 22.
 
 Performance isn't a concern: `solve_a` runs on the 141×141 input in about 10 ms.
+
+## Part B
+
+Solution logic only, not the visualisation.
+
+Correct and a good approach: treat each pair of trees as one edge of a possible square, rotate that edge 90° to derive the other two corners, and look them up in a set. Removing duplicates with `(r1, c1) == min(corners)` is a neat use of tuple ordering, and the comment explains why it's there.
+
+### Derive both corners from the edge
+
+`(r4, c4) = r3 - rd, c3 - cd` builds corner 4 from corner 3, so it reads as a chain of steps. Both new corners are the two ends of the edge, moved by the same rotated vector, which says that more directly:
+
+```python
+r3, c3 = r2 + cd, c2 - rd
+r4, c4 = r1 + cd, c1 - rd
+```
+
+Same values as yours (checked on your input). Each corner now depends only on the edge, not on the other derived corner.
+
+### Plain ints instead of numpy ints (efficiency)
+
+`trees` comes from `np.argwhere`, so every `r1`, `c2`, `rd` and so on is a numpy integer. Arithmetic and tuple comparisons on numpy scalars are several times slower than on Python ints, and this loop does them about a million times. Converting once fixes that:
+
+```python
+trees = np.argwhere(forest == "#").tolist()
+```
+
+Measured on your input (core loop only, no progress bar or visualisation): **0.59 s → 0.15 s**.
+
+### Cheap checks first (efficiency)
+
+`and` stops at the first false condition, so put the condition that fails most often first. Almost every pair fails the set lookups, so `min()` (which builds a list and compares four tuples) only needs to run for the rare candidates:
+
+```python
+if (r3, c3) in tree_set and (r4, c4) in tree_set and (r1, c1) == min(corners):
+```
+
+Together with the plain ints and building the `corners` list only when needed: **0.15 s → 0.05 s**, about 12× faster than the original. Nothing here matters at this input size, but the habit of ordering `and` conditions by how often they fail pays off in tighter loops.
+
+### Option to learn: complex numbers as coordinates
+
+A common AoC idiom stores a position as a complex number, `r + c*1j`. Rotating a vector by 90° is then multiplication by `1j` or `-1j`:
+
+```python
+d = (z2 - z1) * -1j
+z3, z4 = z2 + d, z1 + d
+```
+
+That replaces the hand-written `(cd, -rd)` swap with something that says "rotate". The cost: complex numbers don't sort the way tuples do, so the `min()` rule needs a sort key, and `real`/`imag` are floats. It ran in 0.06 s and gave the same 1353. Worth knowing, but your tuple version is easier to read.
+
+### Leftovers
+
+- `forest` and `lines` both call `input.splitlines()`; one call is enough.
+- `calc_b` is an unused placeholder, and `calc_b_testdata` is empty.
